@@ -57,3 +57,22 @@ The proposal marks both features "Residents only". The admin screen needs read a
 Nice to have, not required: a combined `GET /community/items?state=…` or `from/to` filters would let the screen page on
 the server. Today it reads every page of each scope it shows (up to 2 000 per scope) and merges polls and events in
 the browser.
+
+## Gate & kid pass log (`/passes`, Phase 4)
+
+Mock: `src/mock/passesData.ts` · Types: `src/api/types/passes.ts` · Contract test: `src/api/passes.contract.test.ts`
+
+The log is read-only. The proposal gives residents and guards these lists; the admin needs read access, and the filters
+the screen offers are applied in the browser because the proposal has none.
+
+| # | Endpoint | Method | Request | Response | Who | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| G1 | `/gate-passes?scope=CURRENT\|PAST&page&size` | GET | query only; unknown scope → `400` | `Page<GatePass>`; CURRENT = `ACTIVE` (valid now first), PAST = the rest, newest `validFrom` first | resident, guard, **admin** | In proposal; **admin access is an addition** |
+| G2 | `/gate-passes/{id}` | GET | — | `GatePass` | resident, guard, **admin** | In proposal; not used by the screen yet |
+| K1 | `/kid-exit-passes?scope=CURRENT\|PAST&page&size` | GET | query only | `Page<KidExitPass>`; CURRENT = `ACTIVE` + `EXITED` (children out first) | resident, guard, **admin** | In proposal; **admin access is an addition** |
+| K2 | `/kid-exit-passes/{id}` | GET | — | `KidExitPass` | resident, guard, **admin** | In proposal; not used by the screen yet |
+| F1 | Server-side filters on G1 and K1: `from`, `to` (local dates, on `validFrom`, inclusive), `flatId`, `status`, and `purpose` (gate passes) | GET | extra query params | unchanged | admin | **Recommended addition.** Today the screen reads every page of both scopes (up to 2 000 each), filters and pages in the browser, and exports the filtered set from there |
+| F2 | `GatePass.checkedBy` type | — | — | `string \| null` (guard's name) | — | The proposal shows `null` only; the dashboard assumes a name, like `KidExitPass.exitRecordedBy` |
+
+CSV export is built in the browser (`src/utils/csv.ts`); file names are `gate-passes-<from>-to-<to>.csv` /
+`kid-exit-passes-<from>-to-<to>.csv` with a date range, else `…-<today>.csv`. A server export endpoint is not needed.

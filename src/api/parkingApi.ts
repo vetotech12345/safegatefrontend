@@ -81,18 +81,8 @@ export function useRefreshParking() {
 }
 export const isConflict = (e: unknown) => e instanceof ApiError && e.status === 409;
 
-/** Reads every page of a list (for CSV export). Stops at maxPages and says so. */
-export async function fetchAllPages<T>(path: string, filters: Filters, maxPages = 20, size = 100) {
-  const rows: T[] = [];
-  let total = 0;
-  for (let page = 0; page < maxPages; page++) {
-    const p = await http.get<Page<T>>(path, { ...filters, page, size });
-    rows.push(...p.content);
-    total = p.totalElements;
-    if (p.last || p.content.length === 0) return { rows, total, truncated: false };
-  }
-  return { rows, total, truncated: rows.length < total };
-}
+// fetchAllPages and downloadCsv moved to utils/csv.ts; re-exported so the parking screens keep their imports.
+export { downloadCsv, fetchAllPages } from '../utils/csv';
 
 // ---------- labels
 export const VEHICLE_TYPES: VehicleType[] = ['CAR', 'BIKE', 'SCOOTER', 'OTHER'];
@@ -229,23 +219,3 @@ export function toLocalInput(iso?: string | null) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 export const fromLocalInput = (s: string) => (s ? new Date(s).toISOString() : undefined);
-
-// ---------- CSV export (from data the API already returned for this admin and society)
-type Cell = string | number | boolean | null | undefined;
-export function downloadCsv(filename: string, header: string[], rows: Cell[][]) {
-  const cell = (v: Cell) => {
-    let s = v == null ? '' : String(v);
-    // Neutralise spreadsheet formulas in text cells.
-    if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
-    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  };
-  const csv = [header, ...rows].map((r) => r.map(cell).join(',')).join('\r\n');
-  const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}

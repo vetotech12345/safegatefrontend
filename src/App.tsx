@@ -28,6 +28,7 @@ import { ParkingReportsPage } from './pages/ParkingReportsPage';
 import { VehicleMovementsPage } from './pages/VehicleMovementsPage';
 import { SosPage } from './pages/SosPage';
 import { CommunityPage } from './pages/CommunityPage';
+import { PassesPage } from './pages/PassesPage';
 import { RequireCapability } from './components/RequireCapability';
 
 export function App() {
@@ -45,6 +46,7 @@ export function App() {
         <Route path="guards" element={<GuardsPage />} />
         <Route path="visitors" element={<VisitorsPage />} />
         <Route path="deliveries" element={<DeliveriesPage />} />
+        <Route path="passes" element={<RequireCapability capability="passes.view"><PassesPage /></RequireCapability>} />
         <Route path="staff" element={<StaffPage />} />
         <Route path="complaints" element={<ComplaintsPage />} />
         <Route path="notices" element={<NoticesPage />} />

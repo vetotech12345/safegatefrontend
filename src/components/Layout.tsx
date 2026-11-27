@@ -16,6 +16,7 @@ const NAV: { to: string; label: string; icon: IconName; capability?: Capability;
   { to: '/guards', label: 'Guards & gates', icon: 'shield' },
   { to: '/visitors', label: 'Visitors', icon: 'userCheck' },
   { to: '/deliveries', label: 'Deliveries', icon: 'package' },
+  { to: '/passes', label: 'Gate & kid passes', icon: 'door', capability: 'passes.view' },
   { to: '/staff', label: 'Domestic staff', icon: 'broom' },
   { to: '/complaints', label: 'Complaints', icon: 'message', badge: (d) => d.openComplaints },
   { to: '/notices', label: 'Notices', icon: 'megaphone' },

@@ -473,3 +473,7 @@ select.input { padding-right: 28px; }
 .vote-bar { height: 6px; margin-top: 4px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
 .vote-bar > span { display: block; height: 100%; background: var(--primary); }
 .card .pad { padding: 10px 16px; margin: 0; }
+
+/* ---------- Gate & kid passes */
+.pass-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.pass-filters .field { margin: 0; min-width: 140px; }

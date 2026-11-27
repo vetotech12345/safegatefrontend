@@ -2,6 +2,7 @@
 // (see parkingApi.ts) so a society switch never shows another society's rows. Invalidate with the `all` key; the
 // optional last part of a key turns it into a prefix that matches every variant.
 import type { EventScope, PollScope } from './types/community';
+import type { PassScope } from './types/passes';
 
 type SocietyId = string | null;
 
@@ -14,5 +15,10 @@ export const queryKeys = {
     all: (societyId: SocietyId) => ['community', societyId] as const,
     polls: (societyId: SocietyId, scope?: PollScope) => ['community', societyId, 'polls', ...(scope ? [scope] : [])] as const,
     events: (societyId: SocietyId, scope?: EventScope) => ['community', societyId, 'events', ...(scope ? [scope] : [])] as const,
+  },
+  passes: {
+    all: (societyId: SocietyId) => ['passes', societyId] as const,
+    gate: (societyId: SocietyId, scope?: PassScope) => ['passes', societyId, 'gate', ...(scope ? [scope] : [])] as const,
+    kid: (societyId: SocietyId, scope?: PassScope) => ['passes', societyId, 'kid', ...(scope ? [scope] : [])] as const,
   },
 };

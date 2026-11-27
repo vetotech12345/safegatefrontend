@@ -8,6 +8,7 @@ import type {
 import { LAKEVIEW, PALM_GROVE, registerParkingMocks } from './parkingData';
 import { registerSosMocks } from './sosData';
 import { registerCommunityMocks } from './communityData';
+import { registerPassesMocks } from './passesData';
 
 type Q = Record<string, string | number | boolean | null | undefined>;
 
@@ -694,6 +695,19 @@ registerCommunityMocks({
   uuid,
   log: (action, entityType, entityId, summary) => log(action, entityType, entityId, summary, sessionUser?.name ?? 'Society Office'),
   residents: residents.filter((r) => r.status === 'ACTIVE').map((r) => r.name),
+});
+
+// gate passes & kid exit passes (see passesData.ts)
+const passChildren = ['Kabir Mehta', 'Ira Sharma', 'Vivaan Gupta', 'Anaya Rao'];
+registerPassesMocks({
+  on,
+  fail: (status, code, message) => { throw new MockError(status, code, message); },
+  paginate,
+  uuid,
+  rand,
+  residents: residents.filter((r) => r.status === 'ACTIVE')
+    .map((r, i) => ({ name: r.name, mobile: r.mobile, flat: r.flat, child: passChildren[i % passChildren.length] })),
+  gates: gates.map((g) => ({ id: g.id, name: g.name })),
 });
 
 // ---------- entry point

@@ -6,7 +6,7 @@ import { useQueries } from '@tanstack/react-query';
 import { http } from './client';
 import { queryKeys } from './keys';
 import { useOptimisticMutation } from './optimistic';
-import { fetchAllPages } from './parkingApi';
+import { fetchAllPages } from '../utils/csv';
 import type { CancelEventRequest, EventCategory, EventScope, Poll, PollScope, SocietyEvent } from './types/community';
 import { useAuth } from '../auth/AuthContext';
 
