@@ -453,3 +453,17 @@ select.input { padding-right: 28px; }
   .badge-stack { align-items: flex-end; }
   .cell-main { min-width: 0; }
 }
+
+/* ---------- SOS monitor */
+.sos-banner { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; padding: 12px 16px; border-radius: var(--radius);
+  background: var(--critical); color: #fff; box-shadow: var(--shadow-lg); }
+.sos-banner ul { margin: 4px 0 0; padding-left: 18px; }
+.sos-banner .grow { flex: 1; min-width: 0; }
+.sos-banner .btn-ghost { color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .sos-banner { animation: sos-pulse 1.2s ease-in-out 3; }
+}
+@keyframes sos-pulse { 50% { box-shadow: 0 0 0 6px var(--critical-bg); } }
+.sos-updated { margin: 0 0 10px; }
+.sos-stale { color: var(--critical); }
+.sos-elapsed { font-variant-numeric: tabular-nums; white-space: nowrap; }

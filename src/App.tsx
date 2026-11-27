@@ -26,6 +26,8 @@ import { ParkingRatesPage } from './pages/ParkingRatesPage';
 import { ParkingPaymentsPage } from './pages/ParkingPaymentsPage';
 import { ParkingReportsPage } from './pages/ParkingReportsPage';
 import { VehicleMovementsPage } from './pages/VehicleMovementsPage';
+import { SosPage } from './pages/SosPage';
+import { RequireCapability } from './components/RequireCapability';
 
 export function App() {
   const { user, loading } = useAuth();
@@ -36,6 +38,7 @@ export function App() {
       <Route path="/login" element={<Navigate to="/" replace />} />
       <Route element={<Layout />}>
         <Route index element={<DashboardPage />} />
+        <Route path="sos" element={<RequireCapability capability="sos.view"><SosPage /></RequireCapability>} />
         <Route path="residents" element={<ResidentsPage />} />
         <Route path="flats" element={<FlatsPage />} />
         <Route path="guards" element={<GuardsPage />} />

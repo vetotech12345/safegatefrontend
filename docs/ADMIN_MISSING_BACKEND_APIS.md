@@ -1,0 +1,39 @@
+# Admin dashboard — backend APIs the new screens need
+
+The admin screens added from Phase 2 onwards are built **mock-first** against the proposed contract in
+[contracts/admin-proposed.md](contracts/admin-proposed.md) (copied from the Flutter app). None of these endpoints exist
+on the backend yet (`mygateappbackend` `origin/main` @ `1e4fb0e`, migrations V1–V9). This file lists, per screen, what
+the backend must provide for the dashboard to switch from the demo API to the live one. Each row says whether it is
+already in the Flutter proposal or an **admin addition** the proposal does not cover.
+
+Conventions are the backend's existing ones (`docs/api-contracts.md` in the backend repo): base path `/api/v1`, `Page`
+responses, error body `{ code, message, errors[{ field, message }] }`, society from the token or `X-Society-Id`.
+Roles: `SOCIETY_ADMIN` and `SUPER_ADMIN` are "admin" below.
+
+## SOS live monitor (`/sos`, Phase 2)
+
+Mock: `src/mock/sosData.ts` · Types: `src/api/types/sos.ts` · Contract test: `src/api/sos.contract.test.ts`
+
+| # | Endpoint | Method | Request | Response | Who | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| S1 | `/emergency-alerts?active=true&page&size` | GET | query only; `size` up to 100 | `Page<EmergencyAlert>`, newest `raisedAt` first | resident (own flats), guard, **admin (whole society)** | In proposal for residents and guards; **admin access is an addition** |
+| S2 | `/emergency-alerts/{id}/acknowledge` | POST | — | `EmergencyAlert` with `status: ACKNOWLEDGED`, `acknowledgedBy: { name, mobile }` = the caller, `acknowledgedAt` | guard, **admin** | Guard-only in proposal; **admin is an addition**. Only from `RAISED`, else `409 ALERT_ALREADY_ACKNOWLEDGED` (message names who took it); closed → `409 ALERT_CLOSED` |
+| S3 | `/emergency-alerts/{id}/resolve` | POST | `{ "note": string }` — **required** for admins, 1–200 chars | `EmergencyAlert` with `status: RESOLVED`, `closedAt`, `closingNote` | guard, **admin** | Guard-only with optional note in proposal; **admin + required note are additions**. Empty / too long → `400 VALIDATION_FAILED` with a `note` field error; already closed → `409 ALERT_CLOSED` |
+| S4 | `/emergency-alerts/{id}` | GET | — | `EmergencyAlert` | resident (own), guard, **admin** | In proposal; admin access is an addition. Not used by the screen yet |
+| S5 | Audit entries `SOS_ACKNOWLEDGED`, `SOS_RESOLVED` (entity `EMERGENCY_ALERT`) | — | — | in `GET /audit-logs` | admin | Addition (the demo API writes them) |
+| S6 | Push channel for the web admin (SSE `GET /emergency-alerts/stream`) | GET | — | event stream | admin | **Optional.** The screen polls `?active=true` every 10 s and detects new alerts by id, which the proposal already supports |
+
+`EmergencyAlert` (unchanged from the proposal):
+
+```json
+{ "id": "…", "category": "MEDICAL|FIRE|SECURITY|LIFT_STUCK|ANIMAL|OTHER",
+  "status": "RAISED|ACKNOWLEDGED|RESPONDING|RESOLVED|CANCELLED",
+  "flat": { "id", "tower", "wing", "number", "label" },
+  "raisedBy": { "name", "mobile" }, "raisedAt": "ISO-8601", "note": "string|null",
+  "acknowledgedBy": { "name", "mobile" } | null, "acknowledgedAt": "ISO-8601|null",
+  "closedAt": "ISO-8601|null", "closingNote": "string|null",
+  "notifiedFamily": ["name"], "history": [ { "title", "at", "actor", "status", "description" } ] }
+```
+
+`flat` uses the backend's existing `FlatRef` shape (`id, tower, wing, number, label`); the Flutter proposal writes it
+as `{ ... }` without fields.

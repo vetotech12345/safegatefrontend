@@ -6,6 +6,7 @@ import type {
   Guard, Notice, NoticeRequest, Page, Resident, Staff, TimelineEvent, Tower, Visitor, VisitorStatus, VisitorType,
 } from '../api/types';
 import { LAKEVIEW, PALM_GROVE, registerParkingMocks } from './parkingData';
+import { registerSosMocks } from './sosData';
 
 type Q = Record<string, string | number | boolean | null | undefined>;
 
@@ -670,6 +671,18 @@ const parkingMock = registerParkingMocks({
     residents: residents.map((r) => ({ name: r.name, flat: r.flat })),
     visitors: visitors.map((v) => ({ id: v.id, name: v.name, mobile: v.mobile, flat: v.flat, vehicleNumber: v.vehicleNumber, purpose: v.purpose })),
   },
+});
+
+// emergency alerts (SOS, see sosData.ts)
+registerSosMocks({
+  on,
+  fail: (status, code, message, errors = []) => { throw new MockError(status, code, message, errors); },
+  paginate,
+  uuid,
+  actor: () => ({ name: sessionUser?.name ?? 'Society Office', mobile: sessionUser?.mobile ?? '' }),
+  log: (action, entityType, entityId, summary) => log(action, entityType, entityId, summary, sessionUser?.name ?? 'Society Office'),
+  residents: residents.filter((r) => r.status === 'ACTIVE')
+    .map((r) => ({ name: r.name, mobile: r.mobile, flat: r.flat, family: r.familyMembers.map((f) => f.name) })),
 });
 
 // ---------- entry point

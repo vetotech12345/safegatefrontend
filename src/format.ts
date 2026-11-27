@@ -22,6 +22,15 @@ export function fmtRelative(s?: string | null) {
   return fmtDate(s);
 }
 
+/** Live elapsed time from `fromIso` to `nowMs`: "42 s", "7 min 05 s", "2 h 14 min", "3 d 4 h". */
+export function fmtDuration(fromIso: string, nowMs: number) {
+  const s = Math.max(0, Math.floor((nowMs - Date.parse(fromIso)) / 1000));
+  if (s < 60) return `${s} s`;
+  if (s < 3600) return `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s`;
+  if (s < 86400) return `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min`;
+  return `${Math.floor(s / 86400)} d ${Math.floor((s % 86400) / 3600)} h`;
+}
+
 /** UPPER_SNAKE → "Upper snake" */
 export const humanize = (s?: string | null) => (s ? s.charAt(0) + s.slice(1).toLowerCase().replace(/_/g, ' ') : '—');
 

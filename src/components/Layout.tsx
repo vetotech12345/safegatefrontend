@@ -5,10 +5,12 @@ import { useAuth } from '../auth/AuthContext';
 import { http, USE_MOCK } from '../api/client';
 import { useParkingQuery } from '../api/parkingApi';
 import type { AdminDashboard, ParkingOverview } from '../api/types';
+import { can, type Capability } from '../utils/permissions';
 import { Icon, type IconName } from './icons';
 
-const NAV: { to: string; label: string; icon: IconName; badge?: (d: AdminDashboard) => number }[] = [
+const NAV: { to: string; label: string; icon: IconName; capability?: Capability; badge?: (d: AdminDashboard) => number }[] = [
   { to: '/', label: 'Dashboard', icon: 'dashboard' },
+  { to: '/sos', label: 'SOS alerts', icon: 'alert', capability: 'sos.view' },
   { to: '/residents', label: 'Residents', icon: 'users', badge: (d) => d.pendingResidentRequests },
   { to: '/flats', label: 'Towers & flats', icon: 'building' },
   { to: '/guards', label: 'Guards & gates', icon: 'shield' },
@@ -96,7 +98,7 @@ export function Layout() {
           <div className="society-name"><Icon name="pin" size={14} />{society?.societyName ?? 'No society'}</div>
         )}
         <nav className="nav">
-          {NAV.map((n) => {
+          {NAV.filter((n) => !n.capability || can(user, n.capability)).map((n) => {
             const count = dash.data && n.badge ? n.badge(dash.data) : 0;
             return (
               <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) => (isActive ? 'active' : '')}>
