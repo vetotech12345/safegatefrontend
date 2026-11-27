@@ -46,6 +46,7 @@ Only `SOCIETY_ADMIN` and `SUPER_ADMIN` accounts can sign in; residents and guard
 | SOS alerts (demo API only) | `GET /emergency-alerts?active=true`, `POST /emergency-alerts/{id}/acknowledge · resolve` — not on the backend yet, see [docs/ADMIN_MISSING_BACKEND_APIS.md](docs/ADMIN_MISSING_BACKEND_APIS.md) |
 | Polls & events (demo API only) | `GET /polls?scope=`, `GET /events?scope=`, `POST /polls/{id}/close`, `POST /events/{id}/cancel` — not on the backend yet, see [docs/ADMIN_MISSING_BACKEND_APIS.md](docs/ADMIN_MISSING_BACKEND_APIS.md) |
 | Gate & kid passes (demo API only) | `GET /gate-passes?scope=`, `GET /kid-exit-passes?scope=` (read-only, filters and CSV in the browser) — not on the backend yet, see [docs/ADMIN_MISSING_BACKEND_APIS.md](docs/ADMIN_MISSING_BACKEND_APIS.md) |
+| Amenities (demo API only) | `GET/POST/PUT/DELETE /amenities`, `PATCH /amenities/{id}/status`, blocked dates, `GET /amenity-bookings`, approve / reject — no backend or app contract yet, see [docs/contracts/amenities.md](docs/contracts/amenities.md) |
 | Residents | `GET/POST /residents`, `POST /residents/{id}/approve · reject · end` |
 | Towers & flats | `GET/POST /towers`, `GET /flats`, `POST /flats/bulk`, `PATCH /flats/{id}/status` |
 | Guards & gates | `GET/POST /guards`, `POST /guards/{id}/assignments`, `PATCH /guards/{id}/status`, `GET /guards/{id}/activity`, `GET/POST /gates`, `PATCH /gates/{id}/status` |

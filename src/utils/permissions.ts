@@ -14,6 +14,9 @@ export const CAPABILITIES = [
   'community.cancelEvent',
   'passes.view',
   'passes.export',
+  'amenities.view',
+  'amenities.manage',
+  'amenities.decide',
 ] as const;
 export type Capability = (typeof CAPABILITIES)[number];
 

@@ -9,6 +9,7 @@ import { LAKEVIEW, PALM_GROVE, registerParkingMocks } from './parkingData';
 import { registerSosMocks } from './sosData';
 import { registerCommunityMocks } from './communityData';
 import { registerPassesMocks } from './passesData';
+import { registerAmenitiesMocks } from './amenitiesData';
 
 type Q = Record<string, string | number | boolean | null | undefined>;
 
@@ -708,6 +709,17 @@ registerPassesMocks({
   residents: residents.filter((r) => r.status === 'ACTIVE')
     .map((r, i) => ({ name: r.name, mobile: r.mobile, flat: r.flat, child: passChildren[i % passChildren.length] })),
   gates: gates.map((g) => ({ id: g.id, name: g.name })),
+});
+
+// amenities & bookings (see amenitiesData.ts)
+registerAmenitiesMocks({
+  on,
+  fail: (status, code, message, errors = []) => { throw new MockError(status, code, message, errors); },
+  paginate,
+  uuid,
+  actor: () => sessionUser?.name ?? 'Society Office',
+  log: (action, entityType, entityId, summary) => log(action, entityType, entityId, summary, sessionUser?.name ?? 'Society Office'),
+  residents: residents.filter((r) => r.status === 'ACTIVE').map((r) => ({ name: r.name, mobile: r.mobile, flat: r.flat })),
 });
 
 // ---------- entry point

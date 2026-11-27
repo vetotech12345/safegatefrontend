@@ -48,7 +48,7 @@ export function SosPage() {
   };
 
   const columns: Column<EmergencyAlert>[] = [
-    { key: 'flat', header: 'Flat', render: (a) => <strong>{a.flat.label}</strong> },
+    { key: 'flat', header: 'Flat', render: (a) => <strong className="nowrap">{a.flat.label}</strong> },
     { key: 'resident', header: 'Resident', render: (a) => <div>{a.raisedBy.name}{a.note && <div className="muted small">“{a.note}”</div>}</div> },
     { key: 'phone', header: 'Phone', render: (a) => <a href={`tel:+91${a.raisedBy.mobile}`}>{a.raisedBy.mobile}</a> },
     { key: 'type', header: 'Alert type', render: (a) => ALERT_CATEGORY_LABELS[a.category] },
@@ -77,7 +77,7 @@ export function SosPage() {
     <>
       <PageHeader title="SOS alerts" subtitle={`Open emergency alerts from residents. Refreshes every ${SOS_REFRESH_MS / 1000} s while this tab is visible.`}
         actions={<>
-          <Button variant="ghost" aria-pressed={soundOn} onClick={toggleSound}>{soundOn ? 'Sound on' : 'Sound off'}</Button>
+          <Button aria-pressed={soundOn} onClick={toggleSound}>{soundOn ? 'Sound on' : 'Sound off'}</Button>
           <Button icon="refresh" loading={alerts.isFetching} onClick={() => alerts.refetch()}>Refresh</Button>
         </>} />
       <SosArrivalBanner arrivals={arrivals} onDismiss={dismiss} />

@@ -477,3 +477,9 @@ select.input { padding-right: 28px; }
 /* ---------- Gate & kid passes */
 .pass-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
 .pass-filters .field { margin: 0; min-width: 140px; }
+
+/* ---------- Amenities */
+.slot-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; }
+.slot-chips li { padding: 3px 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.blackouts { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+.tone-text-critical { color: var(--critical); }

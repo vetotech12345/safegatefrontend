@@ -16,6 +16,11 @@ export const queryKeys = {
     polls: (societyId: SocietyId, scope?: PollScope) => ['community', societyId, 'polls', ...(scope ? [scope] : [])] as const,
     events: (societyId: SocietyId, scope?: EventScope) => ['community', societyId, 'events', ...(scope ? [scope] : [])] as const,
   },
+  amenities: {
+    all: (societyId: SocietyId) => ['amenities', societyId] as const,
+    list: (societyId: SocietyId) => ['amenities', societyId, 'list'] as const,
+    bookings: (societyId: SocietyId) => ['amenities', societyId, 'bookings'] as const,
+  },
   passes: {
     all: (societyId: SocietyId) => ['passes', societyId] as const,
     gate: (societyId: SocietyId, scope?: PassScope) => ['passes', societyId, 'gate', ...(scope ? [scope] : [])] as const,

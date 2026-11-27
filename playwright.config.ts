@@ -1,10 +1,25 @@
 import { defineConfig } from '@playwright/test';
 
-// End-to-end tests run against an already running app (npm run dev). Live tests (tag @live) need the real backend:
-// start it, set VITE_USE_MOCK=false in .env, start the app, then `npm run e2e -- --grep @live`.
-// Browsers are not installed by default: run `npx playwright install chromium` once before the first run.
+// Node provides `process` when Playwright loads this file; declared here instead of adding @types/node.
+declare const process: { env: Record<string, string | undefined> };
+
+// Two ways to run end-to-end tests:
+// - Default (`npm run e2e`): Playwright starts the app in demo mode (in-browser API) on port 5174 and drives the
+//   locally installed Google Chrome, so no browser download is needed. @live tests are skipped.
+// - Live (`E2E_LIVE=1 npm run e2e -- --grep @live`): against an app you started yourself on port 5173 with
+//   VITE_USE_MOCK=false and the backend running.
+const live = process.env.E2E_LIVE === '1';
+
 export default defineConfig({
   testDir: './e2e',
-  use: { baseURL: 'http://localhost:5173' },
-  projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
+  timeout: 60_000,
+  use: { baseURL: live ? 'http://localhost:5173' : 'http://localhost:5174', channel: 'chrome', trace: 'retain-on-failure' },
+  projects: [{ name: 'chrome' }],
+  webServer: live ? undefined : {
+    command: 'npx vite --port 5174 --strictPort',
+    url: 'http://localhost:5174',
+    env: { VITE_USE_MOCK: 'true' },
+    reuseExistingServer: true,
+    timeout: 120_000,
+  },
 });

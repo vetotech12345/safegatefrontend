@@ -76,3 +76,22 @@ the screen offers are applied in the browser because the proposal has none.
 
 CSV export is built in the browser (`src/utils/csv.ts`); file names are `gate-passes-<from>-to-<to>.csv` /
 `kid-exit-passes-<from>-to-<to>.csv` with a date range, else `…-<today>.csv`. A server export endpoint is not needed.
+
+## Amenity booking admin (`/amenities`, Phase 5)
+
+Mock: `src/mock/amenitiesData.ts` · Types: `src/api/types/amenities.ts` · Contract test: `src/api/amenities.contract.test.ts`
+
+**Nothing exists yet on either side** (no backend module, no Flutter feature). The full proposal — model, slot rules,
+validation and error codes — is in [contracts/amenities.md](contracts/amenities.md). Summary of what the admin
+screen calls:
+
+| # | Endpoint | Method | Who |
+| --- | --- | --- | --- |
+| A1 | `/amenities?includeInactive=true` | GET | admin |
+| A2 | `/amenities` · `/amenities/{id}` | POST · PUT | admin |
+| A3 | `/amenities/{id}/status` | PATCH | admin |
+| A4 | `/amenities/{id}` | DELETE (409 `AMENITY_HAS_BOOKINGS` if ever booked) | admin |
+| A5 | `/amenities/{id}/blackouts` · `/amenities/{id}/blackouts/{date}` | POST · DELETE | admin |
+| A6 | `/amenity-bookings?status=&amenityId=&page=&size=` | GET (server-paged, with `conflictsWith`) | admin |
+| A7 | `/amenity-bookings/{id}/approve` · `/reject` | POST (409 `SLOT_TAKEN` guard) | admin |
+| A8 | Resident side: availability and booking requests | GET · POST | resident (needs a Flutter feature too) |
