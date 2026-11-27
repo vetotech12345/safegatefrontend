@@ -27,7 +27,11 @@ export function ParkingPaymentsPage() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [recording, setRecording] = useState(false);
   const [exporting, setExporting] = useState(false);
-  const monthStart = isoDate(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
+  // Read the clock once when the page opens, not on every render.
+  const [monthStart] = useState(() => {
+    const now = new Date();
+    return isoDate(new Date(now.getFullYear(), now.getMonth(), 1));
+  });
   const revenue = useParkingQuery<RevenueReport>(['reports', 'revenue', monthStart], '/parking/reports/revenue', { from: monthStart, to: daysAgo(0) });
   const filters = { status: status || undefined, purpose: purpose || undefined, from: from ? startOfDayIso(from) : undefined, to: to ? endOfDayIso(to) : undefined };
   const { query, setPage } = useParkingPaged<ParkingPayment>('payments', '/parking/payments', filters, 20);

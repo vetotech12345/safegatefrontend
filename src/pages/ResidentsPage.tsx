@@ -71,7 +71,7 @@ export function ResidentsPage() {
       {selected && (
         <Drawer title={selected.name} subtitle={`${selected.flat.label} · ${selected.occupancy === 'OWNER' ? 'Owner' : 'Tenant'}`} onClose={() => setSelected(null)}>
           <InfoList items={[
-            ['Status', <StatusBadge status={selected.status} />], ['Mobile', `+91 ${selected.mobile}`], ['Email', selected.email],
+            ['Status', <StatusBadge key="status" status={selected.status} />], ['Mobile', `+91 ${selected.mobile}`], ['Email', selected.email],
             ['Primary resident', selected.primary ? 'Yes' : 'No'], ['Start date', fmtDate(selected.startDate)],
             ['End date', fmtDate(selected.endDate)], ['End reason', selected.endReason], ['Approved', fmtDate(selected.approvedAt)],
           ]} />

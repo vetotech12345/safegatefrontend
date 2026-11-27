@@ -116,7 +116,12 @@ export function Tabs<T extends string>({ value, onChange, options }:
 // ---------- Search with debounce
 export function SearchInput({ value, onChange, placeholder = 'Search…' }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
   const [text, setText] = useState(value);
-  useEffect(() => setText(value), [value]);
+  // Follow outside changes to `value` (e.g. a cleared filter) during render rather than in an effect.
+  const [lastValue, setLastValue] = useState(value);
+  if (value !== lastValue) {
+    setLastValue(value);
+    setText(value);
+  }
   useEffect(() => {
     const t = setTimeout(() => text !== value && onChange(text), 300);
     return () => clearTimeout(t);

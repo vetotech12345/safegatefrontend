@@ -56,7 +56,7 @@ function StaffDrawer({ staff, onClose }: { staff: Staff; onClose: () => void }) 
     <Drawer title={staff.name} subtitle={humanize(staff.category)} onClose={onClose}>
       <InfoList items={[
         ['Mobile', staff.mobile], ['Pass number', staff.passNumber], ['Working since', fmtDate(staff.workingSince)],
-        ['Flats', staff.assignedFlats.map((f) => f.label).join(', ') || '—'], ['Inside now', staff.inside ? 'Yes' : 'No'], ['Status', <StatusBadge status={staff.status} />],
+        ['Flats', staff.assignedFlats.map((f) => f.label).join(', ') || '—'], ['Inside now', staff.inside ? 'Yes' : 'No'], ['Status', <StatusBadge key="status" status={staff.status} />],
       ]} />
       <h3>Attendance</h3>
       {att.isLoading ? <Spinner /> : att.data?.content.length ? (

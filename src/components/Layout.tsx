@@ -52,8 +52,11 @@ function useTheme() {
 
 export function Layout() {
   const { user, societies, societyId, setSocietyId, logout } = useAuth();
-  const [open, setOpen] = useState(false);
   const location = useLocation();
+  // The mobile nav is open only on the page it was opened on, so navigating closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === location.pathname;
+  const setOpen = (next: boolean) => setOpenOn(next ? location.pathname : null);
   const { dark, toggle } = useTheme();
   const dash = useQuery({ queryKey: ['dashboard'], queryFn: () => http.get<AdminDashboard>('/admin/dashboard'), refetchInterval: 60_000 });
   const parking = useParkingQuery<ParkingOverview>(['reports', 'overview'], '/parking/reports/overview', undefined, { refetchInterval: 60_000 });
@@ -66,8 +69,12 @@ export function Layout() {
     setParkingOpen(next);
     try { localStorage.setItem(PARKING_OPEN_KEY, next ? 'open' : 'closed'); } catch { /* ignore */ }
   };
-  useEffect(() => setOpen(false), [location.pathname]);
-  useEffect(() => { if (inParking) setParkingOpen(true); }, [inParking]);
+  // Entering a parking screen expands the group (adjusting state during render, not in an effect).
+  const [wasInParking, setWasInParking] = useState(inParking);
+  if (inParking !== wasInParking) {
+    setWasInParking(inParking);
+    if (inParking) setParkingOpen(true);
+  }
   const society = societies.find((s) => s.societyId === societyId);
   const parkingBadge = parking.data ? PARKING_NAV.reduce((n, item) => n + (item.badge ? item.badge(parking.data) : 0), 0) : 0;
 

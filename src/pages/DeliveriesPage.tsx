@@ -31,7 +31,7 @@ export function DeliveriesPage() {
       {selected && (
         <Drawer title={selected.company} subtitle={`${humanize(selected.category)} for ${selected.flat.label}`} onClose={() => setSelected(null)}>
           <InfoList items={[
-            ['Status', <StatusBadge status={selected.status} />], ['Agent', selected.agentName], ['Agent mobile', selected.agentMobile],
+            ['Status', <StatusBadge key="status" status={selected.status} />], ['Agent', selected.agentName], ['Agent mobile', selected.agentMobile],
             ['Gate', selected.gate?.name], ['Arrived', fmtDateTime(selected.requestedAt)], ['Decided by', selected.decidedBy],
             ['Entry', fmtDateTime(selected.entryAt)], ['Exit', fmtDateTime(selected.exitAt)], ['Notes', selected.notes],
           ]} />

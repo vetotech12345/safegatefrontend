@@ -39,7 +39,7 @@ export function VisitorsPage() {
       {selected && (
         <Drawer title={selected.name} subtitle={`${humanize(selected.type)} visiting ${selected.flat.label}`} onClose={() => setSelected(null)}>
           <InfoList items={[
-            ['Status', <StatusBadge status={selected.status} />], ['Mobile', selected.mobile], ['Purpose', selected.purpose],
+            ['Status', <StatusBadge key="status" status={selected.status} />], ['Mobile', selected.mobile], ['Purpose', selected.purpose],
             ['Vehicle', selected.vehicleNumber], ['Gate', selected.gate?.name], ['Requested', fmtDateTime(selected.requestedAt)],
             ['Decided by', selected.decidedBy], ['Rejection reason', selected.rejectionReason], ['Entry', fmtDateTime(selected.entryAt)],
             ['Exit', fmtDateTime(selected.exitAt)], ['Pass code', selected.passCode],

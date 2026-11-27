@@ -70,7 +70,7 @@ function ComplaintDrawer({ id, onClose }: { id: string; onClose: () => void }) {
     <Drawer title={d.title} subtitle={`${d.ticketNumber} · ${d.flat.label} · ${d.raisedBy.name}`} onClose={onClose}>
       <p>{d.description}</p>
       <InfoList items={[
-        ['Status', <StatusBadge status={d.status} />], ['Category', humanize(d.category)], ['Raised', fmtDateTime(d.createdAt)],
+        ['Status', <StatusBadge key="status" status={d.status} />], ['Category', humanize(d.category)], ['Raised', fmtDateTime(d.createdAt)],
         ['Office remarks', d.adminRemarks], ['Assigned to', d.assignedTo?.name], ['Resolved', fmtDateTime(d.resolvedAt)],
       ]} />
       {d.attachments.length > 0 && <div className="attachments">{d.attachments.map((u) => <a key={u} href={u} target="_blank" rel="noreferrer"><img src={u} alt="Complaint attachment" /></a>)}</div>}

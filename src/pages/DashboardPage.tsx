@@ -19,7 +19,8 @@ export function DashboardPage() {
   if (dash.error || !dash.data) return <ErrorState error={dash.error} onRetry={() => dash.refetch()} />;
   const d = dash.data;
   const occupancy = d.totalFlats ? Math.round((d.occupiedFlats / d.totalFlats) * 100) : 0;
-  const hour = new Date().getHours();
+  // Greeting follows the time of the last refresh (every 60 s), which keeps render pure.
+  const hour = new Date(dash.dataUpdatedAt).getHours();
 
   return (
     <>
