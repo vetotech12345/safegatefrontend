@@ -11,7 +11,7 @@ import { ApiError } from './errors';
 import { useAuth } from '../auth/AuthContext';
 import { enumOptions } from '../components/ui';
 import type {
-  AllocationType, BillingUnit, Money, Page, ParkingConfig, ParkingRequest, ParkingRequestType, ParkingUsage, PaymentMethod, PermitType,
+  AllocationType, BillingUnit, Page, ParkingConfig, ParkingRequest, ParkingRequestType, ParkingUsage, PaymentMethod, PermitType,
   RateAppliesTo, VehicleCategory, VehicleType,
 } from './types';
 
@@ -174,21 +174,8 @@ export const makeModel = (v: { make: string | null; model: string | null }) => [
 export const maskMobile = (m?: string | null) => (m ? `•••• ${m.slice(-4)}` : '—');
 
 // ---------- formatting (display only — amounts always come from the server)
-const moneyFormats = new Map<string, Intl.NumberFormat | null>();
-export function fmtMoney(m?: Money | null) {
-  if (!m) return '—';
-  if (!moneyFormats.has(m.currency)) {
-    try {
-      moneyFormats.set(m.currency, new Intl.NumberFormat('en-IN', { style: 'currency', currency: m.currency, minimumFractionDigits: 2 }));
-    } catch {
-      moneyFormats.set(m.currency, null);
-    }
-  }
-  const f = moneyFormats.get(m.currency);
-  const n = Number(m.amount);
-  return f && Number.isFinite(n) ? f.format(n) : `${m.amount} ${m.currency}`;
-}
-export const isZeroMoney = (m?: Money | null) => !m || Number(m.amount) === 0;
+// fmtMoney / isZeroMoney moved to utils/money.ts (the shared currency formatter); re-exported for the parking screens.
+export { fmtMoney, isZeroMoney } from '../utils/money';
 
 export function fmtMinutes(total?: number | null) {
   if (total == null || total < 0) return '—';

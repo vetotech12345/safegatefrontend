@@ -10,6 +10,7 @@ import { registerSosMocks } from './sosData';
 import { registerCommunityMocks } from './communityData';
 import { registerPassesMocks } from './passesData';
 import { registerAmenitiesMocks } from './amenitiesData';
+import { registerBillingMocks } from './billingData';
 
 type Q = Record<string, string | number | boolean | null | undefined>;
 
@@ -720,6 +721,17 @@ registerAmenitiesMocks({
   actor: () => sessionUser?.name ?? 'Society Office',
   log: (action, entityType, entityId, summary) => log(action, entityType, entityId, summary, sessionUser?.name ?? 'Society Office'),
   residents: residents.filter((r) => r.status === 'ACTIVE').map((r) => ({ name: r.name, mobile: r.mobile, flat: r.flat })),
+});
+
+// maintenance billing (see billingData.ts)
+registerBillingMocks({
+  on,
+  fail: (status, code, message, errors = []) => { throw new MockError(status, code, message, errors); },
+  paginate,
+  uuid,
+  actor: () => sessionUser?.name ?? 'Society Office',
+  log: (action, entityType, entityId, summary) => log(action, entityType, entityId, summary, sessionUser?.name ?? 'Society Office'),
+  flats: () => flats.filter((f) => f.status === 'ACTIVE').map((f) => ({ flat: refOf(f), areaSqft: f.areaSqft })),
 });
 
 // ---------- entry point

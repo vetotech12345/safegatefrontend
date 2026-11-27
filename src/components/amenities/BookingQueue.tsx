@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { BOOKING_STATUS_LABELS, useAmenities, useApproveBooking, useBookings, useRejectBooking } from '../../api/amenities';
-import { fmtMoney, isZeroMoney } from '../../api/parkingApi';
+import { fmtMoney, isZeroMoney } from '../../utils/money';
 import { BOOKING_STATUSES, REASON_MAX, type AmenityBooking, type BookingStatus } from '../../api/types/amenities';
 import { useAuth } from '../../auth/AuthContext';
 import { fmtDate, fmtRelative } from '../../format';

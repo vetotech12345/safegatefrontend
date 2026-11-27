@@ -27,6 +27,7 @@ const TONES: Record<string, Tone> = {
   PENDING: 'warning', OPEN: 'warning', IN_PROGRESS: 'info', DRAFT: 'neutral', ON_DUTY: 'good', OFF_DUTY: 'neutral',
   REJECTED: 'critical', INACTIVE: 'neutral', ENDED: 'neutral', CANCELLED: 'neutral', EXPIRED: 'neutral',
   RAISED: 'critical', ACKNOWLEDGED: 'warning', RESPONDING: 'info', UPCOMING: 'info', PAST: 'neutral',
+  UNPAID: 'warning', PARTIALLY_PAID: 'info', PAID: 'good',
 };
 const LABELS: Record<string, string> = { CHECKED_IN: 'Inside', CHECKED_OUT: 'Exited', PRE_APPROVED: 'Pre-approved', ON_DUTY: 'On duty', OFF_DUTY: 'Off duty' };
 export function StatusBadge({ status, label }: { status: string; label?: string }) {

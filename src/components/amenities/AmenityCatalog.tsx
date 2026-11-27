@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { WEEKDAY_LABELS, useAmenities, useDeleteAmenity, useSetAmenityActive } from '../../api/amenities';
-import { fmtMoney, isZeroMoney } from '../../api/parkingApi';
+import { fmtMoney, isZeroMoney } from '../../utils/money';
 import type { Amenity } from '../../api/types/amenities';
 import { useAuth } from '../../auth/AuthContext';
 import { can } from '../../utils/permissions';

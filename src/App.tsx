@@ -30,6 +30,7 @@ import { SosPage } from './pages/SosPage';
 import { CommunityPage } from './pages/CommunityPage';
 import { PassesPage } from './pages/PassesPage';
 import { AmenitiesPage } from './pages/AmenitiesPage';
+import { BillingPage } from './pages/BillingPage';
 import { RequireCapability } from './components/RequireCapability';
 
 export function App() {
@@ -51,6 +52,7 @@ export function App() {
         <Route path="staff" element={<StaffPage />} />
         <Route path="complaints" element={<ComplaintsPage />} />
         <Route path="notices" element={<NoticesPage />} />
+        <Route path="billing" element={<RequireCapability capability="billing.view"><BillingPage /></RequireCapability>} />
         <Route path="amenities" element={<RequireCapability capability="amenities.view"><AmenitiesPage /></RequireCapability>} />
         <Route path="polls-events" element={<RequireCapability capability="community.view"><CommunityPage /></RequireCapability>} />
         <Route path="reports" element={<ReportsPage />} />

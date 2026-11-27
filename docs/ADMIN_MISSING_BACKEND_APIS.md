@@ -95,3 +95,21 @@ screen calls:
 | A6 | `/amenity-bookings?status=&amenityId=&page=&size=` | GET (server-paged, with `conflictsWith`) | admin |
 | A7 | `/amenity-bookings/{id}/approve` · `/reject` | POST (409 `SLOT_TAKEN` guard) | admin |
 | A8 | Resident side: availability and booking requests | GET · POST | resident (needs a Flutter feature too) |
+
+## Maintenance billing (`/billing`, Phase 6)
+
+Mock: `src/mock/billingData.ts` · Types: `src/api/types/billing.ts` · Contract test: `src/api/billing.contract.test.ts`
+
+**Nothing exists yet on either side.** The full proposal — money rules, bill formula, idempotency, ageing and
+validation — is in [contracts/billing.md](contracts/billing.md). Summary:
+
+| # | Endpoint | Method | Notes |
+| --- | --- | --- | --- |
+| B1 | `/billing/config` | GET · PUT | Rate per sq ft, fixed charges, due day |
+| B2 | `/billing/runs/preview` | POST | Read-only preview of a month |
+| B3 | `/billing/runs` | POST | **Idempotent per month**: unique `(society, flat, month)`, insert-if-absent |
+| B4 | `/billing/bills?month=&status=&flatId=&q=&page=&size=` · `/billing/bills/{id}` | GET | `status=OVERDUE` filter, server paging |
+| B5 | `/billing/bills/{id}/payments` | POST | Partial payments; no overpayment; reference unless cash |
+| B6 | `/billing/defaulters` | GET | Ageing buckets per bill, totals computed by the server |
+| B7 | `Flat.areaSqft` must be set for every flat to be billed | — | Flats without it are listed in the preview and skipped |
+| B8 | Resident side: own bills, receipts, (later) online payment | GET · POST | Needs a Flutter feature too |

@@ -17,6 +17,11 @@ export const CAPABILITIES = [
   'amenities.view',
   'amenities.manage',
   'amenities.decide',
+  'billing.view',
+  'billing.configure',
+  'billing.generate',
+  'billing.collect',
+  'billing.export',
 ] as const;
 export type Capability = (typeof CAPABILITIES)[number];
 

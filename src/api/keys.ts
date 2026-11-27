@@ -21,6 +21,13 @@ export const queryKeys = {
     list: (societyId: SocietyId) => ['amenities', societyId, 'list'] as const,
     bookings: (societyId: SocietyId) => ['amenities', societyId, 'bookings'] as const,
   },
+  billing: {
+    all: (societyId: SocietyId) => ['billing', societyId] as const,
+    config: (societyId: SocietyId) => ['billing', societyId, 'config'] as const,
+    preview: (societyId: SocietyId, month: string) => ['billing', societyId, 'preview', month] as const,
+    bills: (societyId: SocietyId) => ['billing', societyId, 'bills'] as const,
+    defaulters: (societyId: SocietyId) => ['billing', societyId, 'defaulters'] as const,
+  },
   passes: {
     all: (societyId: SocietyId) => ['passes', societyId] as const,
     gate: (societyId: SocietyId, scope?: PassScope) => ['passes', societyId, 'gate', ...(scope ? [scope] : [])] as const,

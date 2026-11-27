@@ -483,3 +483,9 @@ select.input { padding-right: 28px; }
 .slot-chips li { padding: 3px 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .blackouts { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
 .tone-text-critical { color: var(--critical); }
+
+/* ---------- Maintenance billing */
+.preview-summary { margin: 0; }
+.fixed-charges { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fixed-charges .row { align-items: flex-end; }
+.fixed-charges .field { margin: 0; flex: 1; }

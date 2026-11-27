@@ -31,6 +31,12 @@ export function fmtDuration(fromIso: string, nowMs: number) {
   return `${Math.floor(s / 86400)} d ${Math.floor((s % 86400) / 3600)} h`;
 }
 
+const monthFmt = new Intl.DateTimeFormat('en-IN', { month: 'long', year: 'numeric' });
+/** "2026-11" → "November 2026" (anything else is returned unchanged). */
+export const fmtMonth = (ym: string) => (/^\d{4}-(0[1-9]|1[0-2])$/.test(ym) ? monthFmt.format(new Date(`${ym}-01T00:00:00`)) : ym);
+/** The local "YYYY-MM" of a date. */
+export const isoMonth = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+
 /** UPPER_SNAKE → "Upper snake" */
 export const humanize = (s?: string | null) => (s ? s.charAt(0) + s.slice(1).toLowerCase().replace(/_/g, ' ') : '—');
 
