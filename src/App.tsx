@@ -27,6 +27,7 @@ import { ParkingPaymentsPage } from './pages/ParkingPaymentsPage';
 import { ParkingReportsPage } from './pages/ParkingReportsPage';
 import { VehicleMovementsPage } from './pages/VehicleMovementsPage';
 import { SosPage } from './pages/SosPage';
+import { CommunityPage } from './pages/CommunityPage';
 import { RequireCapability } from './components/RequireCapability';
 
 export function App() {
@@ -47,6 +48,7 @@ export function App() {
         <Route path="staff" element={<StaffPage />} />
         <Route path="complaints" element={<ComplaintsPage />} />
         <Route path="notices" element={<NoticesPage />} />
+        <Route path="polls-events" element={<RequireCapability capability="community.view"><CommunityPage /></RequireCapability>} />
         <Route path="reports" element={<ReportsPage />} />
         <Route path="audit" element={<AuditPage />} />
         {/* Vehicle & parking */}

@@ -1,10 +1,18 @@
 // Query-key factory for features added after the parking module. Keys are society-scoped like the parking ones
-// (see parkingApi.ts) so a society switch never shows another society's rows. Invalidate with the `all` key.
+// (see parkingApi.ts) so a society switch never shows another society's rows. Invalidate with the `all` key; the
+// optional last part of a key turns it into a prefix that matches every variant.
+import type { EventScope, PollScope } from './types/community';
+
 type SocietyId = string | null;
 
 export const queryKeys = {
   sos: {
     all: (societyId: SocietyId) => ['sos', societyId] as const,
     active: (societyId: SocietyId) => ['sos', societyId, 'active'] as const,
+  },
+  community: {
+    all: (societyId: SocietyId) => ['community', societyId] as const,
+    polls: (societyId: SocietyId, scope?: PollScope) => ['community', societyId, 'polls', ...(scope ? [scope] : [])] as const,
+    events: (societyId: SocietyId, scope?: EventScope) => ['community', societyId, 'events', ...(scope ? [scope] : [])] as const,
   },
 };

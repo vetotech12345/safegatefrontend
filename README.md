@@ -44,6 +44,7 @@ Only `SOCIETY_ADMIN` and `SUPER_ADMIN` accounts can sign in; residents and guard
 | --- | --- |
 | Dashboard | `GET /admin/dashboard`, `/reports/visitors`, pending residents, open complaints |
 | SOS alerts (demo API only) | `GET /emergency-alerts?active=true`, `POST /emergency-alerts/{id}/acknowledge · resolve` — not on the backend yet, see [docs/ADMIN_MISSING_BACKEND_APIS.md](docs/ADMIN_MISSING_BACKEND_APIS.md) |
+| Polls & events (demo API only) | `GET /polls?scope=`, `GET /events?scope=`, `POST /polls/{id}/close`, `POST /events/{id}/cancel` — not on the backend yet, see [docs/ADMIN_MISSING_BACKEND_APIS.md](docs/ADMIN_MISSING_BACKEND_APIS.md) |
 | Residents | `GET/POST /residents`, `POST /residents/{id}/approve · reject · end` |
 | Towers & flats | `GET/POST /towers`, `GET /flats`, `POST /flats/bulk`, `PATCH /flats/{id}/status` |
 | Guards & gates | `GET/POST /guards`, `POST /guards/{id}/assignments`, `PATCH /guards/{id}/status`, `GET /guards/{id}/activity`, `GET/POST /gates`, `PATCH /gates/{id}/status` |

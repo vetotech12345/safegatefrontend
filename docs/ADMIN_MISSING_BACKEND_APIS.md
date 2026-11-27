@@ -37,3 +37,23 @@ Mock: `src/mock/sosData.ts` · Types: `src/api/types/sos.ts` · Contract test: `
 
 `flat` uses the backend's existing `FlatRef` shape (`id, tower, wing, number, label`); the Flutter proposal writes it
 as `{ ... }` without fields.
+
+## Polls & events moderation (`/polls-events`, Phase 3)
+
+Mock: `src/mock/communityData.ts` · Types: `src/api/types/community.ts` · Contract test: `src/api/community.contract.test.ts`
+
+The proposal marks both features "Residents only". The admin screen needs read access and two moderation actions.
+
+| # | Endpoint | Method | Request | Response | Who | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| P1 | `/polls?scope=OPEN\|CLOSED&page&size` | GET | query only; unknown scope → `400` | `Page<Poll>`; OPEN closing soonest first, CLOSED most recently closed first | resident, **admin** | In proposal; **admin access is an addition**. For admins `myOptionId` is always `null` |
+| P2 | `/polls/{id}/close` | POST | — | `Poll` with `closedEarlyAt` set | creator, **admin** | Creator-only (403 for others) in proposal; **admin is an addition**. Already closed → `409 POLL_CLOSED` |
+| P3 | `/polls/{id}` | GET | — | `Poll` | resident, **admin** | In proposal; not used by the screen yet |
+| E1 | `/events?scope=UPCOMING\|PAST&page&size` | GET | query only; unknown scope → `400` | `Page<SocietyEvent>`; UPCOMING (not ended, cancelled included) soonest first, PAST most recent first | resident, **admin** | In proposal; **admin access is an addition**. For admins `myPeople` is always `null` |
+| E2 | `/events/{id}/cancel` | POST | `{ "reason": string }` — **required**, 1–200 chars | `SocietyEvent` with `cancelled: true` | organizer, **admin** | Organizer-only without a body in proposal; **admin + required reason are additions**. Blank / too long → `400 VALIDATION_FAILED` on `reason`; already cancelled → `409 EVENT_CANCELLED`; ended → `409 EVENT_OVER`. The reason should go into the `EVENT` notification to everyone who RSVP'd |
+| E3 | `SocietyEvent.cancelledAt`, `SocietyEvent.cancellationReason` | — | — | `string \| null` each, on every event response | — | **Addition** to the proposed event shape |
+| E4 | Audit entries `POLL_CLOSED` (entity `POLL`), `EVENT_CANCELLED` (entity `EVENT`) | — | — | in `GET /audit-logs` | admin | Addition (the demo API writes them) |
+
+Nice to have, not required: a combined `GET /community/items?state=…` or `from/to` filters would let the screen page on
+the server. Today it reads every page of each scope it shows (up to 2 000 per scope) and merges polls and events in
+the browser.

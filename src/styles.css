@@ -467,3 +467,9 @@ select.input { padding-right: 28px; }
 .sos-updated { margin: 0 0 10px; }
 .sos-stale { color: var(--critical); }
 .sos-elapsed { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- Polls & events */
+.poll-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.vote-bar { height: 6px; margin-top: 4px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.vote-bar > span { display: block; height: 100%; background: var(--primary); }
+.card .pad { padding: 10px 16px; margin: 0; }

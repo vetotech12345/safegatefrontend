@@ -1,11 +1,11 @@
 // Data access for the SOS monitor. Every call goes through these hooks; keys come from queryKeys.sos.
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { http } from './client';
 import { queryKeys } from './keys';
+import { useOptimisticMutation } from './optimistic';
 import type { CurrentUser, Page } from './types';
 import type { AlertCategory, AlertPerson, AlertStatus, EmergencyAlert, ResolveAlertRequest } from './types/sos';
 import { useAuth } from '../auth/AuthContext';
-import { useToast } from '../components/ui';
 
 /** Poll interval for open alerts (the contract's guard dashboard polls `?active=true` every 10 s). */
 export const SOS_REFRESH_MS = 10_000;
@@ -45,60 +45,31 @@ function removeRow(page: Page<EmergencyAlert>, id: string): Page<EmergencyAlert>
 
 const actorOf = (user: CurrentUser | null): AlertPerson => ({ name: user?.name ?? user?.mobile ?? 'Society office', mobile: user?.mobile ?? '' });
 
-interface Rollback { previous: Page<EmergencyAlert> | undefined }
-
-/**
- * Mutation on one open alert: applies `optimistic` to the cached list at once, restores the previous list if the
- * server refuses (e.g. 409 when a guard already acknowledged it), and always re-reads the list afterwards.
- */
-function useAlertMutation<V extends { alert: EmergencyAlert }>(opts: {
-  send: (v: V) => Promise<EmergencyAlert>;
-  optimistic: (page: Page<EmergencyAlert>, v: V, actor: AlertPerson) => Page<EmergencyAlert>;
-  success: (a: EmergencyAlert) => string;
-}) {
-  const qc = useQueryClient();
-  const toast = useToast();
-  const { societyId, user } = useAuth();
-  const key = queryKeys.sos.active(societyId);
-  return useMutation<EmergencyAlert, Error, V, Rollback>({
-    mutationFn: opts.send,
-    onMutate: async (v) => {
-      await qc.cancelQueries({ queryKey: key });
-      const previous = qc.getQueryData<Page<EmergencyAlert>>(key);
-      if (previous) qc.setQueryData(key, opts.optimistic(previous, v, actorOf(user)));
-      return { previous };
-    },
-    onError: (e, _v, rollback) => {
-      if (rollback?.previous) qc.setQueryData(key, rollback.previous);
-      toast(e.message, 'critical');
-    },
-    onSuccess: (a) => toast(opts.success(a)),
-    onSettled: () => {
-      void qc.invalidateQueries({ queryKey: queryKeys.sos.all(societyId) });
-      void qc.invalidateQueries({ queryKey: ['audit'] });
-    },
-  });
-}
-
-/** Records the signed-in admin as the responder. Only a RAISED alert can be acknowledged. */
+/** Records the signed-in admin as the responder. Only a RAISED alert can be acknowledged (else 409, rolled back). */
 export function useAcknowledgeAlert() {
-  return useAlertMutation<{ alert: EmergencyAlert }>({
+  const { societyId, user } = useAuth();
+  return useOptimisticMutation<Page<EmergencyAlert>, { alert: EmergencyAlert }, EmergencyAlert>({
+    queryKey: queryKeys.sos.active(societyId),
     send: ({ alert }) => http.post<EmergencyAlert>(`/emergency-alerts/${alert.id}/acknowledge`),
-    optimistic: (page, { alert }, actor) => replaceRow(page, alert.id, (a) => ({
-      ...a, status: 'ACKNOWLEDGED', acknowledgedBy: actor, acknowledgedAt: new Date().toISOString(),
+    update: (page, { alert }) => replaceRow(page, alert.id, (a) => ({
+      ...a, status: 'ACKNOWLEDGED', acknowledgedBy: actorOf(user), acknowledgedAt: new Date().toISOString(),
     })),
     success: (a) => `SOS from ${a.flat.label} acknowledged`,
+    invalidate: [queryKeys.sos.all(societyId)],
   });
 }
 
 /** Closes an open alert with a resolution note; it leaves the open list straight away. */
 export function useResolveAlert() {
-  return useAlertMutation<{ alert: EmergencyAlert; note: string }>({
+  const { societyId } = useAuth();
+  return useOptimisticMutation<Page<EmergencyAlert>, { alert: EmergencyAlert; note: string }, EmergencyAlert>({
+    queryKey: queryKeys.sos.active(societyId),
     send: ({ alert, note }) => {
       const body: ResolveAlertRequest = { note };
       return http.post<EmergencyAlert>(`/emergency-alerts/${alert.id}/resolve`, body);
     },
-    optimistic: (page, { alert }) => removeRow(page, alert.id),
+    update: (page, { alert }) => removeRow(page, alert.id),
     success: (a) => `SOS from ${a.flat.label} resolved`,
+    invalidate: [queryKeys.sos.all(societyId)],
   });
 }

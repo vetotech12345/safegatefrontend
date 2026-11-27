@@ -7,6 +7,7 @@ import type {
 } from '../api/types';
 import { LAKEVIEW, PALM_GROVE, registerParkingMocks } from './parkingData';
 import { registerSosMocks } from './sosData';
+import { registerCommunityMocks } from './communityData';
 
 type Q = Record<string, string | number | boolean | null | undefined>;
 
@@ -683,6 +684,16 @@ registerSosMocks({
   log: (action, entityType, entityId, summary) => log(action, entityType, entityId, summary, sessionUser?.name ?? 'Society Office'),
   residents: residents.filter((r) => r.status === 'ACTIVE')
     .map((r) => ({ name: r.name, mobile: r.mobile, flat: r.flat, family: r.familyMembers.map((f) => f.name) })),
+});
+
+// polls & events (see communityData.ts)
+registerCommunityMocks({
+  on,
+  fail: (status, code, message, errors = []) => { throw new MockError(status, code, message, errors); },
+  paginate,
+  uuid,
+  log: (action, entityType, entityId, summary) => log(action, entityType, entityId, summary, sessionUser?.name ?? 'Society Office'),
+  residents: residents.filter((r) => r.status === 'ACTIVE').map((r) => r.name),
 });
 
 // ---------- entry point

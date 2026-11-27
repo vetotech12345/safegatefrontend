@@ -9,6 +9,9 @@ export const CAPABILITIES = [
   'sos.view',
   'sos.acknowledge',
   'sos.resolve',
+  'community.view',
+  'community.closePoll',
+  'community.cancelEvent',
 ] as const;
 export type Capability = (typeof CAPABILITIES)[number];
 

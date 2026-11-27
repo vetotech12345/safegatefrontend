@@ -19,6 +19,7 @@ const NAV: { to: string; label: string; icon: IconName; capability?: Capability;
   { to: '/staff', label: 'Domestic staff', icon: 'broom' },
   { to: '/complaints', label: 'Complaints', icon: 'message', badge: (d) => d.openComplaints },
   { to: '/notices', label: 'Notices', icon: 'megaphone' },
+  { to: '/polls-events', label: 'Polls & events', icon: 'clipboard', capability: 'community.view' },
   { to: '/reports', label: 'Reports', icon: 'chart' },
   { to: '/audit', label: 'Audit log', icon: 'history' },
 ];
